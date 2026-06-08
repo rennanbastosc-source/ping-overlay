@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish (Windows x64 self-contained)
+        run: |
+          dotnet publish PingOverlay/PingOverlay.csproj `
+            -c Release `
+            -p:Platform=x64 `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -o publish
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "PingOverlay ${{ github.ref_name }}"
+          body: |
+            ## PingOverlay ${{ github.ref_name }}
+
+            ### Download
+            - **PingOverlay.exe** — self-contained, no .NET installation required
+
+            ### Requirements
+            - Windows 10 / 11 x64
+            - Run as Administrator (UAC prompt appears automatically)
+          files: publish/PingOverlay.exe
+          generate_release_notes: false

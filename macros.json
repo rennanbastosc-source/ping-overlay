@@ -1,0 +1,22 @@
+[
+  {
+    "trigger": "1",
+    "keys": [
+      "1",
+      "1",
+      ""
+    ],
+    "interval_ms": 5,
+    "enabled": true
+  },
+  {
+    "trigger": "",
+    "keys": [
+      "",
+      "",
+      ""
+    ],
+    "interval_ms": 5,
+    "enabled": true
+  }
+]

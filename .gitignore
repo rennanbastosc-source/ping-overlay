@@ -1,0 +1,31 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Local NuGet packages
+*.nupkg
+packages/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# LHM DLLs (large, not source)
+LibreHardwareMonitor/
+
+# Pre-built portables (built by CI)
+Overlays_Portable/
+
+# Sensor dump (generated at runtime)
+ping_overlay_sensors.txt
+
+# OS
+Thumbs.db
+.DS_Store
